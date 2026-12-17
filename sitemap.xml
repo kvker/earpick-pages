@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kvker.github.io/earpick-pages/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kvker.github.io/earpick-pages/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kvker.github.io/earpick-pages/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kvker.github.io/earpick-pages/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kvker.github.io/earpick-pages/?lang=zh-Hans"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kvker.github.io/earpick-pages/?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://kvker.github.io/earpick-pages/?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://kvker.github.io/earpick-pages/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kvker.github.io/earpick-pages/"/>
+  </url>
+  <url>
+    <loc>https://kvker.github.io/earpick-pages/privacy.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+</urlset>

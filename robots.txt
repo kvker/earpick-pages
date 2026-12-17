@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kvker.github.io/earpick-pages/sitemap.xml

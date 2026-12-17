@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#ECE8E1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>EarPick — 耳かき / 3D Ear Cleaning</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ECE8E1'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%232A2521' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23C98A3A'/%3E%3C/svg%3E" />
+    <meta name="description" content="EarPick — a cozy 3D ear-cleaning H5 game. Warm towel, curette, tweezers, swab, feather and tuning fork: clean every ear, one scratch at a time." />
+    <meta property="og:title" content="EarPick — 3D Ear Cleaning" />
+    <meta property="og:description" content="A cozy 3D ear-cleaning H5 game. One finger to scrape, two fingers to zoom." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EarPick" />
+    <meta property="og:url" content="https://kvker.github.io/earpick-pages/" />
+    <meta property="og:image" content="https://kvker.github.io/earpick-pages/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EarPick — 3D Ear Cleaning" />
+    <meta name="twitter:description" content="A cozy 3D ear-cleaning H5 game. One finger to scrape, two fingers to zoom." />
+    <meta name="twitter:image" content="https://kvker.github.io/earpick-pages/og.png" />
+    <link rel="canonical" href="https://kvker.github.io/earpick-pages/" />
+    <link rel="alternate" hreflang="ja" href="https://kvker.github.io/earpick-pages/?lang=ja" />
+    <link rel="alternate" hreflang="en" href="https://kvker.github.io/earpick-pages/?lang=en" />
+    <link rel="alternate" hreflang="ko" href="https://kvker.github.io/earpick-pages/?lang=ko" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://kvker.github.io/earpick-pages/?lang=zh-Hans" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://kvker.github.io/earpick-pages/?lang=zh-Hant" />
+    <link rel="alternate" hreflang="th" href="https://kvker.github.io/earpick-pages/?lang=th" />
+    <link rel="alternate" hreflang="vi" href="https://kvker.github.io/earpick-pages/?lang=vi" />
+    <link rel="alternate" hreflang="x-default" href="https://kvker.github.io/earpick-pages/" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="EarPick" />
+    <script type="module" crossorigin src="/earpick-pages/assets/index-BqaDPFKW.js"></script>
+    <link rel="stylesheet" crossorigin href="/earpick-pages/assets/index-1NByfG0G.css">
+  </head>
+  <body data-ph="busy">
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="scope" aria-hidden="true"></div>
+
+      <div id="top">
+        <h1 data-i18n="appTitle">耳かき</h1>
+        <div id="stat">
+          <span id="statPhase"></span>
+          <span id="statLeft"></span>
+        </div>
+      </div>
+
+      <button id="viewReset" class="roundBtn" type="button" aria-label="Reset view"></button>
+      <button id="viewToggle" class="viewBtn" type="button"><span id="viewToggleLabel"></span></button>
+
+      <div id="toolBox">
+        <button id="swap" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="ic" id="swapIcon"></span>
+          <span class="cap" data-i18n="swap"></span>
+        </button>
+        <div id="toolMenu" hidden role="menu"></div>
+      </div>
+
+      <div id="hintBar"><span id="hintText"></span></div>
+
+      <div id="panel">
+        <div id="playBar" class="bar">
+          <button id="fine" type="button" class="ghostBtn"><span class="ic" id="fineIcon"></span><span data-i18n="settings">設定</span></button>
+          <div class="progWrap">
+            <div class="pbar"><i id="pfill"></i></div>
+            <span id="ppct">0%</span>
+          </div>
+          <button id="done" type="button" class="mainBtn" data-i18n="toCare">ケアへ</button>
+        </div>
+        <div id="steamBar" class="bar">
+          <span class="barLabel" data-i18n="steam">蒸しタオルであたためています</span>
+          <div class="pbar"><i id="sfill"></i></div>
+          <button id="towelOff" type="button" class="mainBtn" data-i18n="towelOff">タオルをとる</button>
+        </div>
+        <div id="careBar" class="bar">
+          <button id="careBack" type="button" class="ghostBtn" data-i18n="careBack">耳かきにもどる</button>
+          <div class="progWrap">
+            <div class="pbar"><i id="cfill"></i></div>
+            <span id="cpct">0%</span>
+          </div>
+          <button id="careEnd" type="button" class="mainBtn" data-i18n="careEnd">おわる</button>
+        </div>
+      </div>
+
+      <!-- Title screen -->
+      <div id="title" class="layer">
+        <button id="lang" type="button" aria-haspopup="true" aria-expanded="false"><span id="langLabel">日本語</span><small data-i18n="langLabel">Language</small></button>
+        <div id="langMenu" hidden role="menu"></div>
+        <div class="tinner">
+          <h2 class="tt">EarPick<span data-i18n="appTitle"></span></h2>
+          <p class="lead" data-i18n="lead"></p>
+          <ol class="how">
+            <li data-i18n="how1"></li>
+            <li data-i18n="how2"></li>
+            <li data-i18n="how3"></li>
+            <li data-i18n="how4"></li>
+            <li data-i18n="how5"></li>
+          </ol>
+          <div class="pickGroup">
+            <span class="pgLabel" data-i18n="customer"></span>
+            <div id="who" class="segs" role="group"></div>
+          </div>
+          <div class="pickGroup">
+            <span class="pgLabel" data-i18n="amount"></span>
+            <div id="amt" class="segs" role="group"></div>
+          </div>
+          <div class="pickGroup">
+            <span class="pgLabel" data-i18n="modeLabel"></span>
+            <div id="mode" class="segs" role="group"></div>
+          </div>
+          <button id="go" type="button" class="main big" data-i18n="start"></button>
+          <p class="note" data-i18n="note"></p>
+          <a id="privacyLink" class="privacyLink" href="./privacy.html" target="_blank" rel="noopener" data-i18n="privacy"></a>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="result" class="layer">
+        <div class="rin">
+          <div id="certWrap"><canvas id="cert" width="1080" height="1080"></canvas></div>
+          <div id="resStats"></div>
+          <button id="rShare" type="button" class="main" data-i18n="saveShare"></button>
+          <button id="rReward" type="button" class="ghostBtn" data-i18n="rewardUnlock" hidden></button>
+          <button id="rX" type="button" class="ghostBtn" data-i18n="shareX"></button>
+          <button id="rAgain" type="button" class="ghostBtn" data-i18n="again"></button>
+          <p id="savedHint" class="hint" hidden data-i18n="savedHint"></p>
+        </div>
+      </div>
+
+      <!-- Settings sheet -->
+      <div id="fineBox" class="sheet" hidden>
+        <div class="sheetHead">
+          <h2 data-i18n="settings"></h2>
+          <button id="fineClose" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="row">
+          <label for="vol" data-i18n="volume"></label>
+          <input id="vol" type="range" min="0" max="150" step="1" value="100" />
+          <output id="volOut">100</output>
+        </div>
+        <div class="row">
+          <label data-i18n="quality"></label>
+          <div class="segs sm" id="qualitySegs">
+            <button type="button" data-q="std" data-i18n="qualityStd"></button>
+            <button type="button" data-q="lite" data-i18n="qualityLite"></button>
+          </div>
+        </div>
+        <div class="row">
+          <label data-i18n="showCount"></label>
+          <div class="segs sm" id="countSegs">
+            <button type="button" data-c="1" data-i18n="on"></button>
+            <button type="button" data-c="0" data-i18n="off"></button>
+          </div>
+        </div>
+        <div class="row">
+          <label data-i18n="soundOn"></label>
+          <div class="segs sm" id="soundSegs">
+            <button type="button" data-s="1" data-i18n="soundOn"></button>
+            <button type="button" data-s="0" data-i18n="soundOff"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Loading overlay -->
+      <div id="busy" class="on">
+        <span data-i18n="busy">読みこんでいます</span>
+        <div class="bslow">
+          <small data-i18n="busySlow">時間がかかっています</small>
+          <button type="button" class="reloadLite" data-i18n="failLite">軽くして読みこみ直す</button>
+        </div>
+      </div>
+
+      <!-- Failure fallback -->
+      <div id="fail">
+        <span class="failTitle" data-i18n="failTitle">うまく読みこめませんでした</span>
+        <small data-i18n="failDesc"></small>
+        <div class="frow">
+          <button type="button" class="reload" data-i18n="failRetry">読みこみ直す</button>
+          <button type="button" class="reloadLite" data-i18n="failLite">軽くして読みこみ直す</button>
+        </div>
+      </div>
+
+      <!-- In-app browser notice -->
+      <div id="inapp" hidden role="dialog" aria-modal="true" aria-labelledby="inappH">
+        <div class="iabox">
+          <p class="iak" data-i18n="inappKicker"></p>
+          <h2 id="inappH" data-i18n="inappTitle"></h2>
+          <ul class="iawhy">
+            <li><b data-i18n="inappWhy1"></b><span data-i18n="inappWhy1s"></span></li>
+            <li><b data-i18n="inappWhy2"></b><span data-i18n="inappWhy2s"></span></li>
+          </ul>
+          <ol class="iastep">
+            <li data-i18n="inappStep1"></li>
+            <li data-i18n="inappStep2"></li>
+          </ol>
+          <button id="inappCopy" class="main" type="button" data-i18n="inappCopy"></button>
+          <p class="iap" id="inappCp" hidden data-i18n="inappCopied"></p>
+          <button id="inappClose" class="ghostBtn" type="button" data-i18n="inappStay"></button>
+        </div>
+      </div>
+
+      <!-- Runtime error fallback (context lost / crash) -->
+      <div id="crash" hidden>
+        <span class="failTitle" data-i18n="failTitle"></span>
+        <div class="frow">
+          <button type="button" class="reload" data-i18n="failRetry"></button>
+          <button type="button" class="reloadLite" data-i18n="failLite"></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
